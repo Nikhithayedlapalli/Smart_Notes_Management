@@ -1,0 +1,41 @@
+{% extends 'dashboard.html' %}
+
+{% block title %}
+<title>Upload File</title>
+{% endblock %}
+
+{% block addcssu %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='uploadfile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow p-4" style="max-width: 500px; margin:auto;">
+
+        <h3 class="text-center mb-4">Upload File</h3>
+
+        <form method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label">Choose File</label>
+                <input type="file" name="file" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">File Description</label>
+                <input type="text" name="description" class="form-control"
+                       placeholder="Optional description">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Upload
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

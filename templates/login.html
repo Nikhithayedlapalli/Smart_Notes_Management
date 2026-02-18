@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/login.css"> 
+</head>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+    {{ message }}
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<body>
+    <form method="post">
+        <center>
+            <label >User Email</label>
+            <input type="text" name="useremail"><br>
+            <label>Password</label>
+            <input type="password" name="userpassword"><br>
+            <button>Submit</button><br>
+            <a href="{{url_for('forgot')}}">forget password</a>
+        </center>
+    </form>
+</body>
+</html>
